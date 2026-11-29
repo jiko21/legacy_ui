@@ -27,7 +27,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "vite build",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "pnpm run build",
+    "lint": "oxlint"
   },
   "repository": {
     "type": "git",
@@ -38,6 +39,7 @@
   },
   "packageManager": "pnpm@12.15.0",
   "devDependencies": {
+    "oxlint": "^1.95.0",
     "typescript": "^6.0.3",
     "vite": "^8.4.0",
     "vite-plugin-dts": "^5.1.2"
