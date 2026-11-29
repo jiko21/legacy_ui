@@ -1,0 +1,11 @@
+/* 虹色の文字。--lui-rainbow-angle / --lui-rainbow-colors で変更できる */
+.lui-rainbow-text {
+  background-image: linear-gradient(
+    var(--lui-rainbow-angle, 90deg),
+    var(--lui-rainbow-colors, #f00, #ff7f00, #ff0, #00c800, #00f, #4b0082, #8f00ff)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}

@@ -4,7 +4,9 @@
   "description": "legacy_ui",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
     "dist"
   ],
@@ -22,14 +24,16 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./style.css": "./dist/style.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "vite build",
     "prepublishOnly": "pnpm run build",
     "lint": "oxlint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "example": "vite"
   },
   "repository": {
     "type": "git",
