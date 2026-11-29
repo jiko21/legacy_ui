@@ -1,0 +1,16 @@
+/* ビビッドな原色の背景 */
+:root {
+  --lui-red: #f00;
+  --lui-blue: #00f;
+  --lui-yellow: #ff0;
+  --lui-lime: #0f0;
+  --lui-magenta: #f0f;
+  --lui-cyan: #0ff;
+}
+
+.lui-bg-red { background-color: var(--lui-red); }
+.lui-bg-blue { background-color: var(--lui-blue); }
+.lui-bg-yellow { background-color: var(--lui-yellow); }
+.lui-bg-lime { background-color: var(--lui-lime); }
+.lui-bg-magenta { background-color: var(--lui-magenta); }
+.lui-bg-cyan { background-color: var(--lui-cyan); }
