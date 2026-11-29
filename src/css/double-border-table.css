@@ -1,0 +1,11 @@
+/* 太く濃い外枠と、細く薄いセル枠を離して並べ、二重線に見せるテーブル */
+.lui-double-table {
+  border: var(--lui-table-border-width, 2px) solid var(--lui-table-border-color, #000);
+  border-collapse: separate;
+  border-spacing: var(--lui-table-spacing, 3px);
+}
+
+.lui-double-table :is(th, td) {
+  border: var(--lui-table-inner-width, 1px) solid var(--lui-table-inner-color, #888);
+  padding: 2px 6px;
+}
