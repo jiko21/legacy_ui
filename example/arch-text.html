@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>アーチ状に表示される文字 (#13) - legacy_ui example</title>
+    <link rel="stylesheet" href="../src/style.css" />
+    <style>
+      body { margin: 0; padding: 24px; font-family: "Times New Roman", serif; }
+      h1 { font-size: 14px; font-family: sans-serif; margin: 0 0 16px; }
+    </style>
+  </head>
+  <body>
+    <h1>アーチ状に表示される文字 (#13)</h1>
+    <div class="lui-arch" style="font-size: 48px; font-weight: bold; color: #c00; --lui-arch-radius: 200px; --lui-arch-step: 14deg">
+      <span>W</span><span>E</span><span>L</span><span>C</span><span>O</span><span>M</span><span>E</span>
+    </div>
+    <div class="lui-arch" style="display: block; font-size: 28px; color: #06c; --lui-arch-radius: 220px; --lui-arch-step: 7.5deg">
+      <span>よ</span><span>う</span><span>こ</span><span>そ</span><span>！</span><span>私</span><span>の</span><span>ホ</span><span>ー</span><span>ム</span><span>ペ</span><span>ー</span><span>ジ</span><span>へ</span>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+/*
+ * アーチ状に並ぶ文字。1文字ずつ子要素(span)にして並べる。
+ * 回転角は sibling-index() / sibling-count() で決めるため、対応ブラウザ(Chrome 138+ など)が必要。
+ * --lui-arch-radius: 弧の半径 / --lui-arch-step: 1文字あたりの角度
+ */
+.lui-arch {
+  --lui-arch-radius: 150px;
+  --lui-arch-step: 9deg;
+  position: relative;
+  display: inline-block;
+  width: calc(var(--lui-arch-radius) * 2);
+  height: var(--lui-arch-height, calc(var(--lui-arch-radius) * 0.3 + 1.5em));
+}
+
+.lui-arch > * {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  transform-origin: 50% var(--lui-arch-radius);
+  rotate: calc((sibling-index() - (sibling-count() + 1) / 2) * var(--lui-arch-step));
+}
