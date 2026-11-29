@@ -1,0 +1,15 @@
+/*
+ * 背景画像のタイル表示。--lui-tile-image に url(...) を指定する。
+ * 例: style="--lui-tile-image: url(star.svg)"
+ */
+.lui-tiled-bg {
+  background-image: var(--lui-tile-image);
+  background-repeat: var(--lui-tile-repeat, repeat);
+  background-size: var(--lui-tile-size, auto);
+  background-attachment: var(--lui-tile-attachment, scroll);
+}
+
+.lui-tiled-bg--x { --lui-tile-repeat: repeat-x; }
+.lui-tiled-bg--y { --lui-tile-repeat: repeat-y; }
+.lui-tiled-bg--space { --lui-tile-repeat: space; }
+.lui-tiled-bg--round { --lui-tile-repeat: round; }
