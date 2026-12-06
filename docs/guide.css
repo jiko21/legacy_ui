@@ -1,0 +1,25 @@
+:root {
+  color: #1c2435;
+  background: #eef1f5;
+  font: 16px/1.7 system-ui, sans-serif;
+}
+
+body { margin: 0; }
+a { color: #164a9c; }
+.wrapper { max-width: 52rem; margin-inline: auto; padding-inline: 1.25rem; }
+.masthead { background: #15254a; color: #fff; padding-block: 2.5rem 1.25rem; }
+.masthead a { color: #dce7ff; }
+.masthead h1 { font: bold clamp(2.4rem, 8vw, 4.5rem)/1.1 monospace; margin: 0; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.repository { float: right; }
+main { padding-block: 1rem 3rem; }
+section { background: #fff; padding: clamp(1rem, 4vw, 2rem); margin-block: 1rem; border: 1px solid #c1cbda; }
+h2 { margin-top: 0; border-bottom: 2px solid #dce4f0; }
+pre, .demo { padding: 1rem; background: #f2f5f9; border: 1px solid #dce4f0; }
+pre { overflow-x: auto; }
+code { overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
+dt { font-weight: bold; }
+dd { margin: 0 0 0.65rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.rainbow-preview { font-size: clamp(1.25rem, 5vw, 2rem); }

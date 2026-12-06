@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="90年代風の立体ボタン、ステータスバー、虹色文字を使うための日本語ガイド。" />
+    <title>legacy_ui | 使い方とサンプル</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./docs/guide.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrapper">
+        <a class="repository" href="https://github.com/jiko21/legacy_ui">GitHub ↗</a>
+        <h1>legacy_ui</h1>
+        <p>90年代のホームページ風 UI を再現する CSS／JavaScript ライブラリ</p>
+        <nav aria-label="目次">
+          <a href="#install">導入</a>
+          <a href="#button">ボタン</a>
+          <a href="#status">ステータスバー</a>
+          <a href="#rainbow">虹色の文字</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrapper">
+      <section id="install">
+        <h2>導入</h2>
+        <p>プロジェクトの <code>.npmrc</code> にスコープのレジストリと認証設定を追加します。環境変数 <code>NODE_AUTH_TOKEN</code> に <code>read:packages</code> 権限のある GitHub の個人アクセストークン（classic）を設定してください。</p>
+        <pre><code>@jiko21:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}</code></pre>
+        <pre><code>npm install @jiko21/legacy_ui</code></pre>
+        <p>アプリのエントリーポイントで CSS を読み込みます。ボタンとステータスバーは HTML と CSS だけで使えます。</p>
+        <pre><code>import "@jiko21/legacy_ui/style.css";</code></pre>
+      </section>
+
+      <section id="button">
+        <h2>ボタン</h2>
+        <p><code>lui-button</code> を付けると立体ボタンになり、押下中は枠がへこみます。操作を無効にするには <code>disabled</code> 属性を使います。</p>
+        <div class="demo buttons">
+          <button type="button" class="lui-button">OK</button>
+          <button type="button" class="lui-button" disabled>無効</button>
+          <button type="button" class="lui-button" style="--lui-button-bg: #ffff00">黄色</button>
+        </div>
+        <pre><code>&lt;button type="button" class="lui-button"&gt;OK&lt;/button&gt;
+&lt;button type="button" class="lui-button" disabled&gt;無効&lt;/button&gt;
+&lt;button type="button" class="lui-button" style="--lui-button-bg: #ffff00"&gt;黄色&lt;/button&gt;</code></pre>
+        <dl>
+          <dt><code>--lui-button-bg</code></dt><dd>背景色。既定値は <code>#c0c0c0</code>。</dd>
+          <dt><code>--lui-button-color</code></dt><dd>文字色。既定値は <code>#000</code>。無効時は <code>#808080</code>。</dd>
+        </dl>
+      </section>
+
+      <section id="status">
+        <h2>ステータスバー</h2>
+        <p><code>lui-status-bar</code> を付けると画面の下端に固定され、子要素が横方向に並びます。本文が隠れないように、バーの高さに合わせてページ下部に余白を設けます。</p>
+        <pre><code>&lt;div class="lui-status-bar"&gt;
+  &lt;button type="button" class="lui-button"&gt;◀ 戻る&lt;/button&gt;
+  &lt;span&gt;1 / 3&lt;/span&gt;
+  &lt;button type="button" class="lui-button"&gt;進む ▶&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        <dl>
+          <dt><code>--lui-status-bar-bg</code></dt><dd>背景色。既定値は <code>#c0c0c0</code>。</dd>
+          <dt><code>--lui-status-bar-color</code></dt><dd>文字色。既定値は <code>#000</code>。</dd>
+        </dl>
+        <p><a href="./example/button.html">ボタンとステータスバーのサンプルを開く →</a></p>
+      </section>
+
+      <section id="rainbow">
+        <h2>虹色の文字</h2>
+        <p><code>lui-rainbow-text</code> は文字にグラデーションを適用します。角度と色は CSS 変数で指定できます。</p>
+        <div class="demo">
+          <strong class="lui-rainbow-text rainbow-preview">ようこそ！ 私のホームページへ</strong>
+        </div>
+        <pre><code>&lt;span class="lui-rainbow-text"&gt;ようこそ！&lt;/span&gt;</code></pre>
+        <dl>
+          <dt><code>--lui-rainbow-angle</code></dt><dd>角度。既定値は <code>90deg</code>。</dd>
+          <dt><code>--lui-rainbow-colors</code></dt><dd>カンマ区切りの色。既定値は赤から紫までの虹の7色。</dd>
+        </dl>
+        <h3>JavaScript API</h3>
+        <div class="demo rainbow-preview" id="rainbow-js-demo"></div>
+        <script type="module">
+          import { createRainbowText } from "./src/rainbow-text.ts";
+
+          document.querySelector("#rainbow-js-demo").append(createRainbowText("ようこそ！", {
+            colors: ["#bf005f", "#4b0082", "#0066aa"],
+            angle: 45,
+          }));
+        </script>
+        <pre><code>import { createRainbowText } from "@jiko21/legacy_ui";
+
+const title = createRainbowText("ようこそ！", {
+  colors: ["#bf005f", "#4b0082", "#0066aa"],
+  angle: 45,
+});
+document.body.append(title);</code></pre>
+        <dl>
+          <dt><code>createRainbowText(text, options?)</code></dt><dd>テキストを設定した <code>span</code> を生成します。ブラウザ上で呼び出します。</dd>
+          <dt><code>rainbowTextVars(options?)</code></dt><dd>オプションを CSS 変数のオブジェクトに変換します。既存の要素に適用する場合に使えます。</dd>
+          <dt><code>rainbowTextClass</code></dt><dd>クラス名 <code>"lui-rainbow-text"</code> を返す定数です。</dd>
+        </dl>
+        <p><code>options</code> には <code>colors?: string[]</code> と <code>angle?: number</code>（度）を指定できます。省略した項目は CSS の既定値を使います。色が1つの場合は単色になります。</p>
+        <p><a href="./example/rainbow-text.html">虹色の文字のサンプルを開く →</a></p>
+      </section>
+    </main>
+  </body>
+</html>
