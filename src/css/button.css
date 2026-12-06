@@ -1,0 +1,18 @@
+/* 90年代風の立体ボタン。--lui-button-bg / --lui-button-color で変更できる */
+.lui-button {
+  font: inherit;
+  color: var(--lui-button-color, #000);
+  background: var(--lui-button-bg, #c0c0c0);
+  border: 2px outset #fff;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.lui-button:active {
+  border-style: inset;
+}
+
+.lui-button:disabled {
+  color: #808080;
+  cursor: default;
+}
