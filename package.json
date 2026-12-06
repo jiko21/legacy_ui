@@ -33,6 +33,10 @@
     "prepublishOnly": "pnpm run build",
     "lint": "oxlint",
     "test": "vitest run",
+    "vrt": "playwright test",
+    "vrt:update": "playwright test --update-snapshots",
+    "vrt:docker": "sh scripts/vrt-docker.sh",
+    "vrt:docker:update": "sh scripts/vrt-docker.sh --update-snapshots",
     "example": "vite"
   },
   "repository": {
@@ -44,6 +48,8 @@
   },
   "packageManager": "pnpm@12.15.0",
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
     "oxlint": "^1.95.0",
     "typescript": "^6.0.3",
     "vite": "^8.4.0",

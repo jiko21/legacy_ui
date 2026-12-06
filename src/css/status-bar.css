@@ -1,0 +1,15 @@
+/* 画面下部に固定するステータスバー。--lui-status-bar-bg / --lui-status-bar-color で変更できる */
+.lui-status-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 14px;
+  background: var(--lui-status-bar-bg, #c0c0c0);
+  color: var(--lui-status-bar-color, #000);
+  font-size: 14px;
+  border-top: 3px outset #fff;
+}
