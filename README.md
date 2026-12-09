@@ -19,10 +19,10 @@ import "@jiko21/legacy_ui/style.css";
 ビルド環境がなくても、HTML に書くだけで使えます。バージョンは固定することをおすすめします。
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jiko21/legacy_ui@0.1.1/dist/style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jiko21/legacy_ui@0.1.2/dist/style.css" />
 
 <script type="module">
-  import { createRainbowText } from "https://cdn.jsdelivr.net/npm/@jiko21/legacy_ui@0.1.1/dist/index.js";
+  import { createRainbowText } from "https://cdn.jsdelivr.net/npm/@jiko21/legacy_ui@0.1.2/dist/index.js";
   document.body.append(createRainbowText("ようこそ！"));
 </script>
 ```
