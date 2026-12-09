@@ -1,6 +1,6 @@
 {
-  "name": "legacy_ui",
-  "version": "0.0.0",
+  "name": "@jiko21/legacy_ui",
+  "version": "0.1.0",
   "description": "legacy_ui",
   "license": "MIT",
   "type": "module",
@@ -41,6 +41,11 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "provenance": true
   },
   "packageManager": "pnpm@12.15.0",
   "devDependencies": {
