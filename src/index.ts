@@ -1,3 +1,3 @@
 import "./style.css";
-export const version = "0.1.1";
+export const version = "0.1.2";
 export * from "./rainbow-text";
