@@ -4,7 +4,9 @@
   "description": "CSS and JavaScript for recreating 1990s-style web interfaces",
   "homepage": "https://jiko21.github.io/legacy_ui/",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "provenance": true
   },
   "license": "MIT",
   "type": "module",
