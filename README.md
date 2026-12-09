@@ -2,14 +2,9 @@
 
 90年代のホームページ風 UI を再現する CSS／JavaScript ライブラリです。
 
-[日本語ガイドとサンプル](https://jiko21.github.io/legacy_ui/) · [GitHub Packages](https://github.com/jiko21/legacy_ui/packages)
+[日本語ガイドとサンプル](https://jiko21.github.io/legacy_ui/) · [npm](https://www.npmjs.com/package/@jiko21/legacy_ui)
 
-プロジェクトの `.npmrc` に以下を追加し、環境変数 `NODE_AUTH_TOKEN` に `read:packages` 権限のある GitHub の個人アクセストークン（classic）を設定します。
-
-```ini
-@jiko21:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
+## インストール
 
 ```sh
 npm install @jiko21/legacy_ui
@@ -19,4 +14,28 @@ npm install @jiko21/legacy_ui
 import "@jiko21/legacy_ui/style.css";
 ```
 
-ローカルでガイドを見るには `pnpm example`、Pages 用の静的ファイルを生成するには `pnpm build:docs` を実行します。ガイドは `main` の更新でデプロイされます。パッケージは `package.json` のバージョンに一致する `v<version>` タグをプッシュすると公開されます。バージョン更新時は `src/index.ts` の `version` も更新してください。
+## CDN から使う
+
+ビルド環境がなくても、HTML に書くだけで使えます。バージョンは固定することをおすすめします。
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jiko21/legacy_ui@0.1.1/dist/style.css" />
+
+<script type="module">
+  import { createRainbowText } from "https://cdn.jsdelivr.net/npm/@jiko21/legacy_ui@0.1.1/dist/index.js";
+  document.body.append(createRainbowText("ようこそ！"));
+</script>
+```
+
+## 開発
+
+ローカルでガイドを見るには `pnpm example`、Pages 用の静的ファイルを生成するには `pnpm build:docs` を実行します。ガイドは `main` の更新でデプロイされます。
+
+## リリース手順
+
+1. `package.json` の `version` と `src/index.ts` の `version` を同じ値に更新し、PR を `main` に merge します。README と `index.html` の CDN の例にあるバージョンも更新します。
+2. `package.json` のバージョンに一致する `v<version>` タグを push します。
+3. GitHub Actions の `Publish` が、GitHub の environment `npm` の承認を待ちます。承認すると、`npm stage publish` で npm にステージされます。provenance も付きます。
+4. npmjs.com の Staged Packages で、ステージされた版を 2FA 付きで承認すると公開されます。
+
+公開には npm の Trusted Publishing（OIDC）を使っており、npm のトークンは持っていません。
