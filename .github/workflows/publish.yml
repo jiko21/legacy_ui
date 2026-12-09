@@ -21,7 +21,7 @@ jobs:
       - uses: pnpm/action-setup@v4.3.0
       - uses: actions/setup-node@v4.4.0
         with:
-          node-version: 24 # Trusted Publishing は npm 11.5.1 以上が必要
+          node-version: 24 # Trusted Publishing は npm 11.5.1 以上、ステージ公開は 11.15.0 以上が必要
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
@@ -32,4 +32,9 @@ jobs:
         run: |
           test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
       - run: pnpm build
-      - run: npm publish --provenance --access public
+      - name: npm のバージョンがステージ公開に対応していることを確認
+        run: |
+          npm --version
+          node -e "const [a,b]=process.argv[1].split('.').map(Number);process.exit(a>11||(a===11&&b>=15)?0:1)" "$(npm --version)"
+      # 公開は確定せず、ステージに置くだけ。npmjs.com の Staged Packages で 2FA 付きで承認すると公開される
+      - run: npm stage publish
