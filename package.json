@@ -1,6 +1,6 @@
 {
   "name": "@jiko21/legacy_ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CSS and JavaScript for recreating 1990s-style web interfaces",
   "homepage": "https://jiko21.github.io/legacy_ui/",
   "publishConfig": {
