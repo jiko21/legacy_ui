@@ -53,3 +53,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+
+  vrt:
+    runs-on: ubuntu-latest
+    # ベースラインは同じイメージの Linux で生成しているため、フォント差が出ない
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
+    steps:
+      - uses: actions/checkout@v4.4.0
+      - uses: pnpm/action-setup@v4.3.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm vrt
